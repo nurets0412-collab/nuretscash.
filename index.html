@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10251d"><meta name="description" content="Nuretscash : bons plans et opportunités utiles.">
+<link rel="manifest" href="manifest.webmanifest"><title>Nuretscash</title>
+<style>
+:root{--bg:#f4f7f5;--ink:#17231d;--muted:#66756c;--green:#147a4b;--lime:#c8f36a;--card:#fff;--line:#e1e9e3;--red:#a33333}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#10251d;color:#fff;padding:20px max(18px,calc((100vw - 1100px)/2)) 25px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:950;font-size:23px;letter-spacing:-.7px}.brand span{color:var(--lime)}.status{font-size:11px;border:1px solid #547060;border-radius:99px;padding:5px 9px;color:#d9f5df}
+.hero{padding:27px 0 12px;max-width:680px}.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.04;margin:0 0 10px;letter-spacing:-1.6px}.hero p{color:#c8d8ce;margin:0}
+nav{display:flex;gap:17px;flex-wrap:wrap;margin-top:16px}nav a{color:#d8f1df;text-decoration:none;font-size:13px}
+.wrap{max-width:1100px;margin:auto;padding:20px 17px 80px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat,.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px}.stat strong{display:block;font-size:21px}.stat small,.muted{color:var(--muted)}
+h2{font-size:21px;letter-spacing:-.4px;margin:27px 0 12px}.controls{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:11px;padding:11px;background:#fff;color:var(--ink);min-width:0}#search{flex:1;min-width:180px}
+.chips{display:flex;gap:8px;overflow:auto;padding:3px 0 12px}.chip{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:99px;padding:8px 13px;cursor:pointer}.chip.active{background:#e5f7eb;border-color:#a6d9b7;color:#11623c;font-weight:750}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{display:flex;flex-direction:column;gap:8px}.tag{font-size:11px;font-weight:800;color:#11623c;background:#e6f7ec;border-radius:99px;padding:4px 9px;width:max-content}.card h3{margin:0;font-size:17px}.card p{margin:0;color:var(--muted);font-size:14px;flex:1}.meta{font-size:12px;color:var(--muted)}
+button,.btn{border:0;border-radius:11px;padding:10px 13px;background:var(--green);color:white;font-weight:750;cursor:pointer;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:6px}button.secondary{background:#edf3ef;color:#244333}button.danger{background:#fff0f0;color:var(--red)}button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:7px}.actions button{flex:1}.empty{padding:22px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #cbd8cf;border-radius:15px}
+.panel{margin-top:20px}.panel p{color:var(--muted)}.notice{background:#fff8df;border:1px solid #f0df9e;border-radius:13px;padding:12px;color:#69551b;font-size:13px;margin-top:15px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:9px}form textarea{grid-column:1/-1;min-height:75px}form button{grid-column:1/-1}
+.hidden{display:none!important}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.admin-list{display:grid;gap:8px}.admin-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:white}.admin-row small{display:block;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}.table-wrap{overflow:auto}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 10px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.admin-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:11px 8px}.stat strong{font-size:18px}form{grid-template-columns:1fr}form textarea,form button{grid-column:auto}.hero{padding-top:23px}}
+</style></head>
+<body>
+<header><div class="top"><div class="brand">NURETS<span>CASH</span></div><div class="status">BÊTA · GRATUITE</div></div>
+<div class="hero"><h1>Les bonnes opportunités, au même endroit.</h1><p>Découvre des bons plans et des pistes pour compléter tes revenus. Simple, clair et sans promesse irréaliste.</p></div>
+<nav><a href="#offres">Explorer</a><a href="#proposer">Suggérer un bon plan</a><a href="#infos">Fonctionnement</a><a href="#admin" id="adminNav">Administration démo</a></nav></header>
+<main class="wrap">
+<section class="stats"><div class="stat"><strong id="count">0</strong><small>opportunités affichées</small></div><div class="stat"><strong id="saved">0</strong><small>favoris sur cet appareil</small></div><div class="stat"><strong id="clicks">0</strong><small>clics enregistrés ici</small></div></section>
+<section id="offres"><h2>Explorer les opportunités</h2><div class="controls"><input id="search" placeholder="Rechercher une offre…" aria-label="Rechercher"><select id="sort"><option value="all">Toutes les offres</option><option value="free">Sans achat requis</option></select></div>
+<div class="chips" id="chips"><button class="chip active" data-cat="Tout">Tout</button><button class="chip" data-cat="Bons plans">Bons plans</button><button class="chip" data-cat="Missions">Missions</button><button class="chip" data-cat="Économies">Économies</button></div><div class="grid" id="offers"></div>
+<div class="notice">Prudence : aucun revenu n'est garanti. Vérifie les conditions, les frais et la fiabilité d'un site avant de t'inscrire. Ne paie jamais pour débloquer un gain.</div></section>
+<section class="panel" id="proposer"><h2>Suggérer un bon plan</h2><p>Ta suggestion reste enregistrée uniquement sur cet appareil et n'est pas publiée automatiquement.</p><form id="suggestForm"><input id="suggestTitle" placeholder="Nom de l'opportunité" required maxlength="70"><select id="suggestCat"><option>Bons plans</option><option>Missions</option><option>Économies</option></select><textarea id="suggestDesc" placeholder="Description et conditions…" required maxlength="260"></textarea><button>Enregistrer ma suggestion</button></form><p id="suggestMsg" aria-live="polite"></p></section>
+<section class="panel" id="infos"><h2>Comment Nuretscash pourra gagner de l'argent ?</h2><p>À terme : commissions d'affiliation clairement signalées, partenariats et éventuellement publicité après validation des régies. Aucun lien rémunéré n'est activé par défaut dans cette version.</p><p><b>Transparence :</b> les offres sponsorisées devront être identifiées. Les conditions et éventuels frais devront être affichés avant le clic.</p></section>
+<section class="panel" id="admin"><h2>Administration — prototype local</h2><div class="notice">Cette administration est une démonstration stockée dans le navigateur. Elle n'est PAS sécurisée et ne doit pas être utilisée publiquement pour gérer de vrais utilisateurs, paiements ou données personnelles. Une authentification côté serveur sera indispensable avant un vrai lancement.</div>
+<div class="admin-grid"><div><h3>Ajouter une opportunité</h3><form id="offerForm"><input id="offerTitle" placeholder="Titre" required maxlength="70"><select id="offerCat"><option>Bons plans</option><option>Missions</option><option>Économies</option></select><textarea id="offerDesc" placeholder="Description" required maxlength="260"></textarea><input id="offerDetail" placeholder="Conseil / conditions" maxlength="220"><input id="offerUrl" type="url" placeholder="URL partenaire (facultatif)"><button>Ajouter l'offre</button></form></div>
+<div><h3>Offres ajoutées</h3><div id="adminOffers" class="admin-list"></div></div></div>
+<h3>Suivi des clics et commissions</h3><p class="muted">Les clics sont comptés localement. Les commissions doivent être confirmées dans le tableau de bord réel du partenaire.</p>
+<div class="controls"><input id="commissionOffer" placeholder="Nom de l'offre"><input id="commissionAmount" type="number" min="0" step=".01" placeholder="Commission (€)"><button id="addCommission">Ajouter commission confirmée</button></div>
+<div class="table-wrap"><table><thead><tr><th>Date</th><th>Offre</th><th>Montant</th></tr></thead><tbody id="commissions"></tbody></table></div>
+<div class="actions" style="margin-top:12px"><button class="secondary" id="export">Exporter les données CSV</button><button class="danger" id="reset">Réinitialiser les données locales</button></div>
+</section>
+<section class="panel"><h2>Informations légales à compléter avant lancement</h2><p><b>Éditeur :</b> [Nom / entreprise à renseigner]<br><b>Adresse :</b> [Adresse professionnelle à renseigner]<br><b>Contact :</b> [Adresse e-mail de contact à créer]<br><b>Hébergement :</b> [Nom et coordonnées de l'hébergeur]<br><b>Affiliation :</b> certains liens pourront générer une commission, sans surcoût annoncé pour l'utilisateur lorsque le partenaire le permet.</p><p>La politique de confidentialité, les mentions légales et les conditions d'utilisation doivent être adaptées à l'éditeur réel et aux outils effectivement installés. Ne publie pas ces champs entre crochets.</p></section>
+<footer>© <span id="year"></span> Nuretscash · Prototype gratuit · Contact à configurer avant publication</footer>
+</main>
+<script>
+const defaults=[
+{id:'d1',title:'Vendre les objets inutilisés',cat:'Missions',desc:'Fais le tri chez toi et propose les objets en bon état sur une plateforme de seconde main.',detail:'Vérifie les frais, les règles de vente et les modalités d’expédition.',url:'',sample:true},
+{id:'d2',title:'Comparer les forfaits mobiles',cat:'Économies',desc:'Compare les offres sans engagement pour réduire une dépense récurrente.',detail:'Regarde le prix après promotion, les frais de carte SIM et la couverture.',url:'',sample:true},
+{id:'d3',title:'Petites missions locales',cat:'Missions',desc:'Repère des missions ponctuelles auprès de plateformes reconnues.',detail:'Vérifie le contrat, l’assurance, la rémunération nette et les conditions.',url:'',sample:true},
+{id:'d4',title:'Programmes de fidélité',cat:'Bons plans',desc:'Certains commerces proposent des points ou avantages sur des achats habituels.',detail:'Ne dépense pas plus uniquement pour obtenir des points.',url:'',sample:true},
+{id:'d5',title:'Réduire ses abonnements',cat:'Économies',desc:'Fais le point sur tes abonnements et résilie ceux que tu n’utilises plus.',detail:'Vérifie les dates de renouvellement et les frais éventuels.',url:'',sample:true},
+{id:'d6',title:'Offres de bienvenue',cat:'Bons plans',desc:'Découvre les offres de bienvenue proposées par des services connus.',detail:'Lis les conditions : âge, zone, durée, dépôt et données demandées.',url:'',sample:true}
+];
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('nc2_'+k))??d}catch{return d}};
+const put=(k,v)=>localStorage.setItem('nc2_'+k,JSON.stringify(v));
+let offers=get('offers',[]),favs=get('favs',[]),clickLog=get('clicks',[]),commissions=get('commissions',[]),suggestions=get('suggestions',[]),cat='Tout';
+const $=s=>document.querySelector(s),all=()=>[...defaults,...offers];
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const q=$('#search').value.toLowerCase(),items=all().filter(o=>(cat==='Tout'||o.cat===cat)&&(!q||(o.title+' '+o.desc).toLowerCase().includes(q)));
+ $('#count').textContent=items.length;$('#saved').textContent=favs.length;$('#clicks').textContent=clickLog.length;
+ $('#offers').innerHTML=items.length?items.map(o=>`<article class="card"><span class="tag">${esc(o.cat)}</span><h3>${esc(o.title)}</h3><p>${esc(o.desc)}</p><div class="meta">${esc(o.detail||'Vérifie les conditions auprès de l’organisme concerné.')}</div><div class="actions"><button class="secondary" data-fav="${esc(o.id)}">${favs.includes(o.id)?'★ Favori':'☆ Favori'}</button><button data-detail="${esc(o.id)}">Détails</button></div></article>`).join(''):'<div class="empty">Aucun résultat.</div>';
+ $('#adminOffers').innerHTML=offers.length?offers.map(o=>`<div class="admin-row"><div><b>${esc(o.title)}</b><small>${esc(o.cat)} · ${esc(o.url||'Pas de lien')}</small></div><button class="danger" data-delete="${esc(o.id)}">Supprimer</button></div>`).join(''):'<p class="muted">Aucune offre personnalisée.</p>';
+ $('#commissions').innerHTML=commissions.length?commissions.map(c=>`<tr><td>${esc(c.date)}</td><td>${esc(c.name)}</td><td>${Number(c.amount).toFixed(2)} €</td></tr>`).join(''):'<tr><td colspan="3">Aucune commission saisie.</td></tr>';
+}
+$('#offers').addEventListener('click',e=>{
+ const id=e.target.dataset.fav,detail=e.target.dataset.detail;
+ if(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];put('favs',favs);render()}
+ if(detail){const o=all().find(x=>x.id===detail);if(!o)return;alert(o.title+'\\n\\n'+o.desc+'\\n\\n'+(o.detail||'Vérifie les conditions.')+'\\n\\nAucun revenu n’est garanti.');if(o.url){clickLog.push({id:o.id,date:new Date().toISOString()});put('clicks',clickLog);render();window.open(o.url,'_blank','noopener')}}
+});
+$('#chips').addEventListener('click',e=>{if(e.target.dataset.cat){cat=e.target.dataset.cat;document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('active',b===e.target));render()}});
+$('#search').addEventListener('input',render);$('#sort').addEventListener('change',()=>{});
+$('#suggestForm').addEventListener('submit',e=>{e.preventDefault();suggestions.push({title:$('#suggestTitle').value.trim(),cat:$('#suggestCat').value,desc:$('#suggestDesc').value.trim(),date:new Date().toISOString()});put('suggestions',suggestions);e.target.reset();$('#suggestMsg').textContent='Suggestion enregistrée sur cet appareil uniquement.'});
+$('#offerForm').addEventListener('submit',e=>{e.preventDefault();offers.push({id:'o'+Date.now(),title:$('#offerTitle').value.trim(),cat:$('#offerCat').value,desc:$('#offerDesc').value.trim(),detail:$('#offerDetail').value.trim(),url:$('#offerUrl').value.trim()});put('offers',offers);e.target.reset();render()});
+$('#adminOffers').addEventListener('click',e=>{const id=e.target.dataset.delete;if(id){offers=offers.filter(o=>o.id!==id);put('offers',offers);render()}});
+$('#addCommission').addEventListener('click',()=>{const name=$('#commissionOffer').value.trim(),amount=Number($('#commissionAmount').value);if(!name||!Number.isFinite(amount)||amount<=0){alert('Saisis un nom et un montant positif.');return}commissions.push({name,amount,date:new Date().toLocaleDateString('fr-FR')});put('commissions',commissions);$('#commissionOffer').value='';$('#commissionAmount').value='';render()});
+$('#export').addEventListener('click',()=>{const rows=[['type','date','nom','montant'],...clickLog.map(c=>['clic',c.date,c.id,'']),...commissions.map(c=>['commission',c.date,c.name,c.amount])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='nuretscash-suivi.csv';a.click();URL.revokeObjectURL(a.href)});
+$('#reset').addEventListener('click',()=>{if(confirm('Effacer les offres, favoris, clics, commissions et suggestions enregistrés sur cet appareil ?')){['offers','favs','clicks','commissions','suggestions'].forEach(k=>localStorage.removeItem('nc2_'+k));offers=[];favs=[];clickLog=[];commissions=[];suggestions=[];render()}});
+$('#year').textContent=new Date().getFullYear();render();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
