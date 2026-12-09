@@ -26,8 +26,9 @@ Le dépôt public signifie que les fichiers du site sont publics. Ne place aucun
 - L'administration et les données sont locales au navigateur. Elle n'est pas sécurisée. Ne publie pas cette interface admin telle quelle pour gérer une vraie activité.
 - Les clics locaux ne sont pas un système de tracking d'affiliation reconnu par un partenaire.
 - Les commissions sont saisies manuellement après confirmation dans le tableau de bord du réseau partenaire.
-- Aucun partenaire, lien d'affiliation, publicité, paiement ou retrait n'est connecté.
-- L'app ne génère pas automatiquement de revenus.
+- Cinq liens Amazon fournis par le propriétaire sont intégrés aux cartes de bons plans. Les titres sont provisoires et doivent être remplacés par les vrais noms des produits avant une promotion publique.
+- Les clics affichés sont comptés localement dans le navigateur ; ce n'est pas un relevé officiel Amazon.
+- L'app ne génère pas automatiquement de revenus et ne garantit aucune commission.
 
 ## Pour passer en production
 Il faudra choisir un backend (ex. Supabase avec offre gratuite selon limites), mettre en place authentification et rôles côté serveur, base de données, journalisation conforme, protection anti-abus, sauvegardes, gestion des consentements et politique de confidentialité. Il faudra aussi créer tes comptes partenaires, obtenir leur approbation et utiliser uniquement leurs liens et règles officielles.
@@ -41,3 +42,6 @@ Il faudra choisir un backend (ex. Supabase avec offre gratuite selon limites), m
 
 ## Légal — France
 Avant d'ouvrir au public, faire compléter/vérifier les mentions légales (éditeur, forme juridique le cas échéant, adresse, contact, hébergeur), les conditions d'utilisation, la politique de confidentialité et la gestion des cookies/traceurs. Les obligations exactes dépendent du fonctionnement et des données collectées. Faire valider les textes par un professionnel si nécessaire. Ne pas publier les champs entre crochets.
+
+## Liens Amazon intégrés
+Les cinq liens affiliés fournis sont présents dans `index.html`. Les cartes utilisent provisoirement les intitulés Produit Amazon recommandé 1 à 5 car les noms exacts n'ont pas été confirmés. Remplace ces titres et descriptions par des informations exactes correspondant aux fiches produits. La mention Partenaire Amazon est affichée dans la page. Vérifie que le compte et les liens sont autorisés pour la boutique Amazon.fr et respecte les règles de présentation et de divulgation d'Amazon avant diffusion.
