@@ -62,43 +62,24 @@ const defaults=[
 {id:'amz4',title:'Produit Amazon recommandé 4',cat:'Bons plans',desc:'Découvre ce produit sur Amazon via notre lien partenaire.',detail:'Consulte la fiche Amazon pour vérifier la description, le prix et la disponibilité.',url:'https://amzn.to/4AfUehY',affiliate:true},
 {id:'amz5',title:'Produit Amazon recommandé 5',cat:'Bons plans',desc:'Découvre ce produit sur Amazon via notre lien partenaire.',detail:'Consulte la fiche Amazon pour vérifier la description, le prix et la disponibilité.',url:'https://amzn.to/3XARvlu',affiliate:true}
 ];{id:'amz6',title:'Produit Amazon à découvrir 6',cat:'Découvertes Amazon',desc:'Découvre ce produit sur Amazon.',detail:'Vérifie le prix, les caractéristiques et la disponibilité sur Amazon.',url:'https://amzn.eu/d/0fmfma8R',affiliate:true},
-
 {id:'amz7',title:'Produit Amazon à découvrir 7',cat:'Découvertes Amazon',desc:'Découvre ce produit sur Amazon.',detail:'Vérifie le prix, les caractéristiques et la disponibilité sur Amazon.',url:'https://amzn.eu/d/06lkjEP4',affiliate:true},
-
 {id:'amz8',title:'Produit Amazon à découvrir 8',cat:'Découvertes Amazon',desc:'Découvre ce produit sur Amazon.',detail:'Vérifie le prix, les caractéristiques et la disponibilité sur Amazon.',url:'https://amzn.eu/d/0ewgBYcx',affiliate:true},
-
 {id:'amz9',title:'Produit Amazon à découvrir 9',cat:'Découvertes Amazon',desc:'Découvre ce produit sur Amazon.',detail:'Vérifie le prix, les caractéristiques et la disponibilité sur Amazon.',url:'https://amzn.eu/d/0csGqU3l',affiliate:true},
-
 {id:'amz10',title:'Produit Amazon à découvrir 10',cat:'Découvertes Amazon',desc:'Découvre ce produit sur Amazon.',detail:'Vérifie le prix, les caractéristiques et la disponibilité sur Amazon.',url:'https://amzn.eu/d/0iVl3mWw',affiliate:true},
-
 {id:'amz11',title:'Produit Amazon à découvrir 11',cat:'Découvertes Amazon',desc:'Découvre ce produit sur Amazon.',detail:'Vérifie le prix, les caractéristiques et la disponibilité sur Amazon.',url:'https://amzn.eu/d/02DwrM9R',affiliate:true},
-
 {id:'amz12',title:'Produit Amazon à découvrir 12',cat:'Découvertes Amazon',desc:'Découvre ce produit sur Amazon.',detail:'Vérifie le prix, les caractéristiques et la disponibilité sur Amazon.',url:'https://amzn.eu/d/06xJhcL1',affiliate:true},
-
 {id:'amz13',title:'Produit Amazon à découvrir 13',cat:'Découvertes Amazon',desc:'Découvre ce produit sur Amazon.',detail:'Vérifie le prix, les caractéristiques et la disponibilité sur Amazon.',url:'https://amzn.eu/d/0iiJXDhZ',affiliate:true},
-
 {id:'amz14',title:'Produit Amazon à découvrir 14',cat:'Découvertes Amazon',desc:'Découvre ce produit sur Amazon.',detail:'Vérifie le prix, les caractéristiques et la disponibilité sur Amazon.',url:'https://amzn.eu/d/0ehFY5HR',affiliate:true},
-
 {id:'amz15',title:'Produit Amazon à découvrir 15',cat:'Découvertes Amazon',desc:'Découvre ce produit sur Amazon.',detail:'Vérifie le prix, les caractéristiques et la disponibilité sur Amazon.',url:'https://amzn.eu/d/080lIIwC',affiliate:true},
-
 {id:'amz16',title:'Produit Amazon à découvrir 16',cat:'Découvertes Amazon',desc:'Découvre ce produit sur Amazon.',detail:'Vérifie le prix, les caractéristiques et la disponibilité sur Amazon.',url:'https://amzn.eu/d/0dk4bbAY',affiliate:true},
-
 {id:'amz17',title:'Produit Amazon à découvrir 17',cat:'Découvertes Amazon',desc:'Découvre ce produit sur Amazon.',detail:'Vérifie le prix, les caractéristiques et la disponibilité sur Amazon.',url:'https://amzn.eu/d/0834p6ie',affiliate:true},
-
 {id:'amz18',title:'Produit Amazon à découvrir 18',cat:'Découvertes Amazon',desc:'Découvre ce produit sur Amazon.',detail:'Vérifie le prix, les caractéristiques et la disponibilité sur Amazon.',url:'https://amzn.eu/d/0a2pTSJW',affiliate:true},
-
 {id:'amz19',title:'Produit Amazon à découvrir 19',cat:'Découvertes Amazon',desc:'Découvre ce produit sur Amazon.',detail:'Vérifie le prix, les caractéristiques et la disponibilité sur Amazon.',url:'https://amzn.eu/d/0hqtiysB',affiliate:true},
-
 {id:'amz20',title:'Produit Amazon à découvrir 20',cat:'Découvertes Amazon',desc:'Découvre ce produit sur Amazon.',detail:'Vérifie le prix, les caractéristiques et la disponibilité sur Amazon.',url:'https://amzn.eu/d/06fisVak',affiliate:true},
-
 {id:'amz21',title:'Produit Amazon à découvrir 21',cat:'Découvertes Amazon',desc:'Découvre ce produit sur Amazon.',detail:'Vérifie le prix, les caractéristiques et la disponibilité sur Amazon.',url:'https://amzn.eu/d/0aUfudeU',affiliate:true},
-
 {id:'amz22',title:'Produit Amazon à découvrir 22',cat:'Découvertes Amazon',desc:'Découvre ce produit sur Amazon.',detail:'Vérifie le prix, les caractéristiques et la disponibilité sur Amazon.',url:'https://amzn.eu/d/07ZPBWk4',affiliate:true},
-
 {id:'amz23',title:'Produit Amazon à découvrir 23',cat:'Découvertes Amazon',desc:'Découvre ce produit sur Amazon.',detail:'Vérifie le prix, les caractéristiques et la disponibilité sur Amazon.',url:'https://amzn.eu/d/031yN95J',affiliate:true},
-
 {id:'amz24',title:'Produit Amazon à découvrir 24',cat:'Découvertes Amazon',desc:'Découvre ce produit sur Amazon.',detail:'Vérifie le prix, les caractéristiques et la disponibilité sur Amazon.',url:'https://amzn.eu/d/0acak6Sr',affiliate:true},
-
 {id:'amz25',title:'Produit Amazon à découvrir 25',cat:'Découvertes Amazon',desc:'Découvre ce produit sur Amazon.',detail:'Vérifie le prix, les caractéristiques et la disponibilité sur Amazon.',url:'https://amzn.eu/d/0dpdbGzT',affiliate:true}
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('nc2_'+k))??d}catch{return d}};
 const put=(k,v)=>localStorage.setItem('nc2_'+k,JSON.stringify(v));
