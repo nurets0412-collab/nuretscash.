@@ -61,7 +61,7 @@ const defaults=[
 {id:'amz3',title:'Produit Amazon recommandé 3',cat:'Bons plans',desc:'Découvre ce produit sur Amazon via notre lien partenaire.',detail:'Consulte la fiche Amazon pour vérifier la description, le prix et la disponibilité.',url:'https://amzn.to/3VAABmt',affiliate:true},
 {id:'amz4',title:'Produit Amazon recommandé 4',cat:'Bons plans',desc:'Découvre ce produit sur Amazon via notre lien partenaire.',detail:'Consulte la fiche Amazon pour vérifier la description, le prix et la disponibilité.',url:'https://amzn.to/4AfUehY',affiliate:true},
 {id:'amz5',title:'Produit Amazon recommandé 5',cat:'Bons plans',desc:'Découvre ce produit sur Amazon via notre lien partenaire.',detail:'Consulte la fiche Amazon pour vérifier la description, le prix et la disponibilité.',url:'https://amzn.to/3XARvlu',affiliate:true}
-];{id:'amz6',title:'Produit Amazon à découvrir 6',cat:'Découvertes Amazon',desc:'Découvre ce produit sur Amazon.',detail:'Vérifie le prix, les caractéristiques et la disponibilité sur Amazon.',url:'https://amzn.eu/d/0fmfma8R',affiliate:true},
+{id:'amz6',title:'Produit Amazon à découvrir 6',cat:'Découvertes Amazon',desc:'Découvre ce produit sur Amazon.',detail:'Vérifie le prix, les caractéristiques et la disponibilité sur Amazon.',url:'https://amzn.eu/d/0fmfma8R',affiliate:true},
 {id:'amz7',title:'Produit Amazon à découvrir 7',cat:'Découvertes Amazon',desc:'Découvre ce produit sur Amazon.',detail:'Vérifie le prix, les caractéristiques et la disponibilité sur Amazon.',url:'https://amzn.eu/d/06lkjEP4',affiliate:true},
 {id:'amz8',title:'Produit Amazon à découvrir 8',cat:'Découvertes Amazon',desc:'Découvre ce produit sur Amazon.',detail:'Vérifie le prix, les caractéristiques et la disponibilité sur Amazon.',url:'https://amzn.eu/d/0ewgBYcx',affiliate:true},
 {id:'amz9',title:'Produit Amazon à découvrir 9',cat:'Découvertes Amazon',desc:'Découvre ce produit sur Amazon.',detail:'Vérifie le prix, les caractéristiques et la disponibilité sur Amazon.',url:'https://amzn.eu/d/0csGqU3l',affiliate:true},
@@ -81,6 +81,7 @@ const defaults=[
 {id:'amz23',title:'Produit Amazon à découvrir 23',cat:'Découvertes Amazon',desc:'Découvre ce produit sur Amazon.',detail:'Vérifie le prix, les caractéristiques et la disponibilité sur Amazon.',url:'https://amzn.eu/d/031yN95J',affiliate:true},
 {id:'amz24',title:'Produit Amazon à découvrir 24',cat:'Découvertes Amazon',desc:'Découvre ce produit sur Amazon.',detail:'Vérifie le prix, les caractéristiques et la disponibilité sur Amazon.',url:'https://amzn.eu/d/0acak6Sr',affiliate:true},
 {id:'amz25',title:'Produit Amazon à découvrir 25',cat:'Découvertes Amazon',desc:'Découvre ce produit sur Amazon.',detail:'Vérifie le prix, les caractéristiques et la disponibilité sur Amazon.',url:'https://amzn.eu/d/0dpdbGzT',affiliate:true}
+];
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('nc2_'+k))??d}catch{return d}};
 const put=(k,v)=>localStorage.setItem('nc2_'+k,JSON.stringify(v));
 let offers=get('offers',[]),favs=get('favs',[]),clickLog=get('clicks',[]),commissions=get('commissions',[]),suggestions=get('suggestions',[]),cat='Tout';
